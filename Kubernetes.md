@@ -1,8 +1,6 @@
-# Kubernetes
-
 Kubernetes manifests are provided as a starting point for a deployment on Kubernetes. The manifest files can be found in the folder `k8s`. The manifests were tested using Kubernetes on Docker Desktop and [ingress-nginx](https://github.com/kubernetes/ingress-nginx). Depending on your Kubernetes setup and requirements, configuration changes are required.
 
-## Configuration
+# Configuration
 
 1. In `seafile-server-deployment.yaml`, configure the environments variables `spec.template.spec.containers.env`:
 - `SEAFILE_URL`: The domain you intend to use for Seafile
@@ -16,7 +14,7 @@ Kubernetes manifests are provided as a starting point for a deployment on Kubern
 
 4. Configure the PVCs according to your storage class and requirements in `seafile-data-persistentvolumeclaim.yaml`, `seafile-mariadb-persistentvolumeclaim.yaml`, `seafile-avatars-persistentvolumeclaim.yaml` and `seafile-custom-persistentvolumeclaim.yaml`.
 
-## Installation
+# Installation
 Run the following command to install all manifests in the namespace `seafile`:
 
 ```
