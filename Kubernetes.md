@@ -20,3 +20,18 @@ Run the following command to install all manifests in the namespace `seafile`:
 ```
 kubectl apply -f ./k8s -n seafile
 ```
+
+# Multi Node Clusters and PVC accessModes
+The pods of `seafile-server` and `seahub` share the same data volume. Further `seahub` shares volumes with `seahub-media`. The respective PVCs are therefore configured with access mode `ReadWriteMany.` This allows the pods to be scheduled on different nodes and still share those volumes.
+
+If you encounter an error resembling the one below, it indicates that your storage driver does not support the specified access mode:
+
+```
+failed to provision volume with StorageClass "harvester": rpc error: code = InvalidArgument desc = access mode MULTI_NODE_MULTI_WRITER is not supported
+```
+
+In response to this error, it becomes necessary to adjust the access mode of the PVCs from ReadWriteMany to ReadWriteOnce. Then it becomes crucial to coordinate the scheduling of the associated pods on the same nodes. To achieve this coordination, refer to the methods outlined in the Kubernetes documentation: [Assigning Pods to Nodes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/).
+
+If you run a single node cluster, the pod scheduling is not relevant.
+
+
