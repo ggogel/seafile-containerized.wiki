@@ -21,7 +21,7 @@ Run the following command to install all manifests in the namespace `seafile`:
 kubectl apply -f ./k8s -n seafile
 ```
 
-# Multi Node Clusters and PVC accessModes
+# PVC Access Modes
 The pods of `seafile-server` and `seahub` share the same data volume. Further `seahub` shares volumes with `seahub-media`. The respective PVCs are therefore configured with access mode `ReadWriteMany.` This allows the pods to be scheduled on different nodes and still share those volumes.
 
 If you encounter an error resembling the one below, it indicates that your storage driver does not support the specified access mode:
