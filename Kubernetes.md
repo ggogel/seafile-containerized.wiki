@@ -10,9 +10,9 @@ Kubernetes manifests are provided as a starting point for a deployment on Kubern
 - `SEAFILE_ADMIN_EMAIL`: Username / E-Mail of the first admin user.
 - `SEAFILE_ADMIN_PASSWORD`: Password of the first admin user.
 
-3. Configure the ingress in `seafile-caddy-ingress.yaml` according to your ingress controller and requirements. Set `host` to `SEAFILE_URL`.
+3. Configure the ingress in `seafile-ingress.yaml` according to your ingress controller and requirements. The provided file is configured for ingress-nginx. Set `host` to `SEAFILE_URL`.
 
-4. Configure the PVCs according to your storage class and requirements in `seafile-data-persistentvolumeclaim.yaml`, `seafile-mariadb-persistentvolumeclaim.yaml`, `seafile-avatars-persistentvolumeclaim.yaml` and `seafile-custom-persistentvolumeclaim.yaml`.
+4. Configure the PVCs according to your storage class and requirements in `seafile-data-persistentvolumeclaim.yaml`, `seafile-mariadb-persistentvolumeclaim.yaml`, `seafile-avatars-persistentvolumeclaim.yaml` and `seafile-custom-persistentvolumeclaim.yaml`. See [PVC Access Modes](#PVC-Access-Modes) for more information.
 
 # Installation
 Run the following command to install all manifests in the namespace `seafile`:
