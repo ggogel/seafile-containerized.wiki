@@ -1,4 +1,4 @@
-***(Optional) Migrating volumes from official Docker deployment or native install***
+***Migrating volumes from official Docker deployment or native install***
 
      This deployment uses [named volumes](https://docs.docker.com/storage/volumes/), which come with several advantages over bind mounts, used in the official Seafile Docker deployment. They are the recommended mechanism for persisted storage on Docker. 
      
